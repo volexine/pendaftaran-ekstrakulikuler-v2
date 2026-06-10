@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login BPH - Pramuka Ambalan Kartadewa</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="page-daftar">
+    <div class="ornamen-bg">
+        <div class="circle-bg c1"></div>
+        <div class="circle-bg c2"></div>
+        <div class="circle-bg c3"></div>
+    </div>
+
+    <div class="logo-kiri"><img src="smk telekomunikasi telesandi bekasi.png" alt="Logo Garuda"></div>
+    <div class="logo-kanan"><img src="AMBALAN KARTADEWA.jpeg" alt="Logo Ambalan"></div>
+
+    <div class="container-daftar" style="max-width:450px">
+        <div class="card-daftar" style="padding:40px 35px">
+            <div class="header-daftar" style="margin-bottom:25px">
+                <div class="badge-exschool">🔒 KHUSUS BPH</div>
+                <h1 class="judul-utama" style="font-size:1.4rem;margin-top:10px">AREA TERBATAS</h1>
+                <h2 class="judul-kedua" style="font-size:1.8rem;margin-bottom:10px">LOGIN BPH</h2>
+                <div class="garis-emas"></div>
+                <p class="subjudul">Hanya Badan Pengurus Harian yang dapat mengakses</p>
+            </div>
+
+            <div style="text-align:center;margin-bottom:25px">
+                <div class="lock-icon">🔐</div>
+            </div>
+
+            <form id="formLoginBPH" class="form-daftar">
+                <div class="input-group" style="position:relative">
+                    <label for="passwordBPH">PASSWORD BPH</label>
+                    <input type="password" id="passwordBPH" name="password" placeholder="Masukkan password BPH" required autocomplete="off" style="padding-right:100px">
+                    <span class="input-icon">🔑</span>
+                    <button type="button" id="togglePassword" class="toggle-password-btn" onclick="togglePasswordVisibility()">
+                        <span id="eyeIcon">👁️</span> <span id="eyeText">Lihat</span>
+                    </button>
+                </div>
+
+                <div id="errorLogin" class="error-msg">✦ Password salah! Silakan coba lagi.</div>
+
+                <button type="submit" class="btn-daftar">
+                    <span class="btn-text">MASUK SEBAGAI BPH</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </form>
+
+            <div class="footer-daftar">
+                <p>✦ Akses Ditolak untuk Non-BPH ✦</p>
+                <a href="dashboard.html" style="display:inline-block;margin-top:15px;color:var(--coklat);text-decoration:none;font-size:.85rem;letter-spacing:1px">← Kembali ke Beranda</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

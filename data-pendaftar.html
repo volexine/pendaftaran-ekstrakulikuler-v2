@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Pendaftar - BPH Pramuka Ambalan Kartadewa</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="logo-kiri"><img src="smk telekomunikasi telesandi bekasi.png" alt="Logo Garuda"></div>
+    <div class="logo-kanan"><img src="AMBALAN KARTADEWA.jpeg" alt="Logo Ambalan"></div>
+
+    <nav class="navbar-oval">
+        <a href="dashboard.html" class="nav-item-oval">BERANDA</a>
+        <a href="peraturan.html" class="nav-item-oval">PERATURAN</a>
+        <a href="pelajaran.html" class="nav-item-oval">PELAJARAN & PRAKTEK</a>
+        <a href="persyaratan.html" class="nav-item-oval">PERSYARATAN</a>
+        <a href="bph.html" class="nav-item-oval">BPH</a>
+        <a href="data-pendaftar.html" class="nav-item-oval active">🔐 DATA PENDAFTAR</a>
+    </nav>
+
+    <section class="halaman">
+        <div class="ornamen-bg">
+            <div class="circle-bg c1"></div>
+            <div class="circle-bg c2"></div>
+            <div class="circle-bg c3"></div>
+        </div>
+
+        <div class="halaman-title">
+            <h1>DATA PENDAFTAR</h1>
+            <p>Daftar Peserta Exschool Pramuka Ambalan Kartadewa</p>
+            <div class="garis-dekoratif"></div>
+        </div>
+
+        <div style="max-width:1200px;margin:0 auto">
+            <!-- Statistik -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-number" id="totalPendaftar">0</div>
+                    <div class="stat-label">Total Pendaftar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏫</div>
+                    <div class="stat-number" id="totalKelas">0</div>
+                    <div class="stat-label">Total Kelas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-number" id="totalDitampilkan">0</div>
+                    <div class="stat-label">Ditampilkan</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-number" id="pendaftarTerbaru">-</div>
+                    <div class="stat-label">Pendaftar Terbaru</div>
+                </div>
+            </div>
+
+            <!-- Excel-like Toolbar -->
+            <div class="excel-toolbar">
+                <div class="toolbar-section">
+                    <input type="text" id="searchInput" class="excel-search" placeholder="🔍 Cari nama atau kelas...">
+                    <select id="filterKelas" class="excel-filter">
+                        <option value="">📋 Semua Kelas</option>
+                    </select>
+                </div>
+                <div class="toolbar-section">
+                    <button class="btn-excel btn-export-excel" onclick="exportExcel()">📊 Export Excel</button>
+                    <button class="btn-excel btn-export-csv" onclick="exportCSV()">📄 Export CSV</button>
+                    <button class="btn-excel btn-print" onclick="window.print()">🖨️ Print</button>
+                    <button class="btn-excel btn-refresh" onclick="muatData()">🔄 Refresh</button>
+                    <button class="btn-excel btn-danger-excel" onclick="hapusSemuaData()">🗑️ Hapus</button>
+                </div>
+            </div>
+
+            <!-- Spreadsheet Container -->
+            <div class="spreadsheet-container">
+                <div class="spreadsheet-header">
+                    <div class="spreadsheet-title">✦ SPREADSHEET PENDAFTARAN EXSCHOOL</div>
+                    <div class="spreadsheet-info" id="spreadsheetInfo">0 baris • 0 dipilih</div>
+                </div>
+                <div class="spreadsheet-wrapper">
+                    <table class="excel-table" id="tabelPendaftar">
+                        <thead>
+                            <tr>
+                                <th class="col-check"><input type="checkbox" id="selectAll" onchange="toggleSelectAll(this)"></th>
+                                <th class="col-no">No</th>
+                                <th class="col-nama">Nama Lengkap</th>
+                                <th class="col-kelas">Kelas</th>
+                                <th class="col-jurusan">Jurusan</th>
+                                <th class="col-tanggal">Waktu Daftar</th>
+                                <th class="col-status">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bodyTabel">
+                        </tbody>
+                    </table>
+                </div>
+                <div id="emptyState" class="empty-state" style="display:none">
+                    <div class="empty-icon">📋</div>
+                    <h3>Belum Ada Pendaftar</h3>
+                    <p>Belum ada siswa yang mendaftar Exschool. Data akan otomatis muncul di sini secara real-time setelah ada yang mendaftar melalui halaman pendaftaran.</p>
+                    <a href="index.html" class="btn-empty">+ Buka Halaman Pendaftaran</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Cek login
+        if (sessionStorage.getItem('bphLoggedIn') !== 'true') {
+            window.location.href = 'login-bph.html';
+        }
+
+        let dataAsli = [];
+        let dataTampil = [];
+        let dipilihIds = new Set();
+
+        function muatData() {
+            dataAsli = JSON.parse(localStorage.getItem('daftarPendaftar')) || [];
+            dataTampil = [...dataAsli];
+            dipilihIds.clear();
+            renderTabel();
+            updateStatistik();
+            updateFilterKelas();
+        }
+
+        function renderTabel() {
+            const bodyTabel = document.getElementById('bodyTabel');
+            const emptyState = document.getElementById('emptyState');
+            const wrapper = document.querySelector('.spreadsheet-wrapper');
+
+            if (dataTampil.length === 0) {
+                wrapper.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            wrapper.style.display = 'block';
+            emptyState.style.display = 'none';
+            bodyTabel.innerHTML = '';
+
+            dataTampil.forEach((p, i) => {
+                const row = document.createElement('tr');
+                row.style.animationDelay = (i * 0.03) + 's';
+                row.dataset.index = dataAsli.indexOf(p);
+
+                const checked = dipilihIds.has(dataAsli.indexOf(p)) ? 'checked' : '';
+                const jurusan = getJurusan(p.kelas);
+                const status = getStatus();
+
+                row.innerHTML = `
+                    <td class="col-check"><input type="checkbox" ${checked} onchange="togglePilih(${dataAsli.indexOf(p)}, this)"></td>
+                    <td class="col-no"><span class="nomor-cell">${i + 1}</span></td>
+                    <td class="col-nama"><strong>${escapeHtml(p.nama)}</strong></td>
+                    <td class="col-kelas"><span class="kelas-badge">${escapeHtml(p.kelas)}</span></td>
+                    <td class="col-jurusan">${jurusan}</td>
+                    <td class="col-tanggal">${escapeHtml(p.tanggal)}</td>
+                    <td class="col-status">${status}</td>
+                `;
+                bodyTabel.appendChild(row);
+            });
+
+            updateInfo();
+        }
+
+        function getJurusan(kelas) {
+            if (kelas.includes('TKJ')) return 'Teknik Komputer & Jaringan';
+            if (kelas.includes('RPL')) return 'Rekayasa Perangkat Lunak';
+            if (kelas.includes('MM')) return 'Multimedia';
+            return '-';
+        }
+
+        function getStatus() {
+            return '<span class="status-badge status-aktif">✓ Aktif</span>';
+        }
+
+        function updateStatistik() {
+            document.getElementById('totalPendaftar').textContent = dataAsli.length;
+            const kelasUnik = [...new Set(dataAsli.map(p => p.kelas))];
+            document.getElementById('totalKelas').textContent = kelasUnik.length;
+            document.getElementById('totalDitampilkan').textContent = dataTampil.length;
+            if (dataAsli.length > 0) {
+                const terbaru = dataAsli[dataAsli.length - 1].nama;
+                document.getElementById('pendaftarTerbaru').textContent = terbaru.split(' ')[0];
+            } else {
+                document.getElementById('pendaftarTerbaru').textContent = '-';
+            }
+        }
+
+        function updateFilterKelas() {
+            const filter = document.getElementById('filterKelas');
+            const kelasUnik = [...new Set(dataAsli.map(p => p.kelas))].sort();
+            filter.innerHTML = '<option value="">📋 Semua Kelas (' + dataAsli.length + ')</option>';
+            kelasUnik.forEach(k => {
+                const count = dataAsli.filter(p => p.kelas === k).length;
+                filter.innerHTML += `<option value="${escapeHtml(k)}">${escapeHtml(k)} (${count})</option>`;
+            });
+        }
+
+        function updateInfo() {
+            document.getElementById('spreadsheetInfo').textContent = `${dataTampil.length} baris • ${dipilihIds.size} dipilih`;
+        }
+
+        function applyFilter() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const kelas = document.getElementById('filterKelas').value;
+            dataTampil = dataAsli.filter(p => {
+                const matchSearch = !search || p.nama.toLowerCase().includes(search) || p.kelas.toLowerCase().includes(search);
+                const matchKelas = !kelas || p.kelas === kelas;
+                return matchSearch && matchKelas;
+            });
+            renderTabel();
+            updateStatistik();
+        }
+
+        function togglePilih(index, checkbox) {
+            if (checkbox.checked) dipilihIds.add(index);
+            else dipilihIds.delete(index);
+            updateInfo();
+        }
+
+        function toggleSelectAll(checkbox) {
+            dipilihIds.clear();
+            if (checkbox.checked) {
+                dataTampil.forEach(p => dipilihIds.add(dataAsli.indexOf(p)));
+            }
+            renderTabel();
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', applyFilter);
+        document.getElementById('filterKelas').addEventListener('change', applyFilter);
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function exportExcel() {
+            if (dataAsli.length === 0) {
+                alert('Tidak ada data untuk di-export!');
+                return;
+            }
+
+            const dataExport = dataAsli.map((p, i) => ({
+                'No': i + 1,
+                'Nama Lengkap': p.nama,
+                'Kelas': p.kelas,
+                'Jurusan': getJurusan(p.kelas),
+                'Waktu Daftar': p.tanggal,
+                'Status': 'Aktif'
+            }));
+
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.json_to_sheet(dataExport);
+
+            // Set column widths
+            ws['!cols'] = [
+                { wch: 5 },
+                { wch: 30 },
+                { wch: 12 },
+                { wch: 30 },
+                { wch: 22 },
+                { wch: 10 }
+            ];
+
+            XLSX.utils.book_append_sheet(wb, ws, 'Data Pendaftar');
+            const tanggal = new Date().toISOString().split('T')[0];
+            XLSX.writeFile(wb, `Data-Pendaftar-Exschool-${tanggal}.xlsx`);
+        }
+
+        function exportCSV() {
+            if (dataAsli.length === 0) {
+                alert('Tidak ada data untuk di-export!');
+                return;
+            }
+
+            let csv = 'No,Nama Lengkap,Kelas,Jurusan,Waktu Daftar,Status\n';
+            dataAsli.forEach((p, i) => {
+                csv += `${i + 1},"${p.nama}","${p.kelas}","${getJurusan(p.kelas)}","${p.tanggal}","Aktif"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            const tanggal = new Date().toISOString().split('T')[0];
+            a.download = `Data-Pendaftar-Exschool-${tanggal}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function hapusSemuaData() {
+            if (!confirm('⚠️ Yakin ingin menghapus SEMUA data pendaftar?\n\nTindakan ini tidak bisa dibatalkan!')) return;
+            localStorage.removeItem('daftarPendaftar');
+            muatData();
+            alert('✅ Semua data telah dihapus');
+        }
+
+        // Auto refresh data setiap 3 detik
+        setInterval(() => {
+            const dataBaru = JSON.parse(localStorage.getItem('daftarPendaftar')) || [];
+            if (JSON.stringify(dataBaru) !== JSON.stringify(dataAsli)) {
+                muatData();
+            }
+        }, 3000);
+
+        // Load data awal
+        muatData();
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Pramuka Ambalan Kartadewa</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Logo Pojok -->
+    <div class="logo-kiri">
+        <img src="smk telekomunikasi telesandi bekasi.png" alt="Logo Garuda">
+    </div>
+    <div class="logo-kanan">
+        <img src="AMBALAN KARTADEWA.jpeg" alt="Logo Ambalan">
+    </div>
+
+    <!-- Navbar Oval -->
+    <nav class="navbar-oval">
+        <a href="dashboard.html" class="nav-item-oval active">BERANDA</a>
+        <a href="peraturan.html" class="nav-item-oval">PERATURAN</a>
+        <a href="pelajaran.html" class="nav-item-oval">PELAJARAN & PRAKTEK</a>
+        <a href="persyaratan.html" class="nav-item-oval">PERSYARATAN</a>
+        <a href="bph.html" class="nav-item-oval">BPH</a>
+        <a href="login-bph.html" class="nav-item-oval nav-item-special">🔐 DATA PENDAFTAR</a>
+    </nav>
+
+    <!-- Halaman Beranda -->
+    <section class="halaman">
+        <div class="ornamen-bg">
+            <div class="circle-bg c1"></div>
+            <div class="circle-bg c2"></div>
+            <div class="circle-bg c3"></div>
+        </div>
+
+        <div class="halaman-title">
+            <h1>SELAMAT DATANG</h1>
+            <p>Pramuka Ambalan Kartadewa - SMK Telekomunikasi Telesandi Bekasi</p>
+            <div class="garis-dekoratif"></div>
+        </div>
+
+        <div style="max-width:1200px;margin:0 auto">
+            <div class="content-card">
+                <h3>✦ Sambutan Hangat</h3>
+                <p id="sambutan">Halo, <strong>Adik Pramuka</strong>! Selamat datang di website resmi Exschool Pramuka Ambalan Kartadewa. Kami dengan tangan terbuka menyambut Anda untuk bergabung dalam keluarga besar Pramuka.</p>
+            </div>
+
+            <div class="konten-grid">
+                <div class="content-card">
+                    <h3>✦ Visi Kami</h3>
+                    <p>Menjadi generasi Pramuka yang berkarakter, berjiwa Pancasila, dan mampu menjadi teladan di lingkungan sekolah maupun masyarakat.</p>
+                </div>
+                <div class="content-card">
+                    <h3>✦ Misi Kami</h3>
+                    <ol>
+                        <li>Menanamkan nilai-nilai kepramukaan</li>
+                        <li>Melatih kepemimpinan anggota</li>
+                        <li>Membangun solidaritas dan kerja sama</li>
+                        <li>Berbakti kepada masyarakat</li>
+                    </ol>
+                </div>
+                <div class="content-card">
+                    <h3>✦ Tentang Ambalan</h3>
+                    <p>Ambalan Kartadewa adalah salah satu ambalan Pramuka di SMK Telekomunikasi Telesandi Bekasi yang telah berdiri sejak lama dengan berbagai prestasi gemilang.</p>
+                </div>
+                <div class="content-card">
+                    <h3>✦ Proker Unggulan</h3>
+                    <ul>
+                        <li>Latihan rutin setiap minggu</li>
+                        <li>Kemah besar tahunan</li>
+                        <li>Bakti sosial ke masyarakat</li>
+                        <li>Perkemahan hari Pramuka</li>
+                    </ul>
+                </div>
+                <div class="content-card">
+                    <h3>✦ Keuntungan Bergabung</h3>
+                    <p>Bergabung dengan Pramuka akan melatih kedisiplinan, kepemimpinan, kerja sama tim, serta menambah pengalaman berharga untuk masa depan Anda.</p>
+                </div>
+                <div class="content-card">
+                    <h3>✦ Jelajahi</h3>
+                    <p>Gunakan menu navigasi di atas untuk melihat <strong>Peraturan</strong>, <strong>Pelajaran & Praktek</strong>, <strong>Persyaratan</strong>, dan informasi <strong>BPH</strong> Ambalan Kartadewa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Tampilkan nama pendaftar
+        const nama = localStorage.getItem('namaPendaftar');
+        const kelas = localStorage.getItem('kelasPendaftar');
+        if (nama && kelas) {
+            const sambutan = document.getElementById('sambutan');
+            if (sambutan) {
+                sambutan.innerHTML = 'Halo, <strong>' + nama + '</strong> dari kelas <strong>' + kelas + '</strong>! Selamat datang di website resmi Exschool Pramuka Ambalan Kartadewa. Kami dengan tangan terbuka menyambut Anda untuk bergabung dalam keluarga besar Pramuka.';
+            }
+        }
+    </script>
+</body>
+</html>

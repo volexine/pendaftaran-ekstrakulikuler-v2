@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Exschool Pramuka Ambalan Kartadewa</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="page-daftar">
+    <!-- Background Ornamen -->
+    <div class="ornamen-bg">
+        <div class="circle-bg circle-1"></div>
+        <div class="circle-bg circle-2"></div>
+        <div class="circle-bg circle-3"></div>
+    </div>
+
+    <div class="container-daftar">
+        <!-- Logo Pojok Kiri & Kanan -->
+        <div class="logo-kiri">
+            <img src="smk telekomunikasi telesandi bekasi.png" alt="Logo Garuda">
+        </div>
+        <div class="logo-kanan">
+            <img src="AMBALAN KARTADEWA.jpeg" alt="Logo Ambalan">
+        </div>
+
+        <!-- Container Utama -->
+        <div class="card-daftar">
+            <div class="header-daftar">
+                <div class="badge-exschool">EXSCHOOL</div>
+                <h1 class="judul-utama">PRAMUKA AMBALAN</h1>
+                <h2 class="judul-kedua">KARTADEWA</h2>
+                <div class="garis-emas"></div>
+                <p class="subjudul">SMK Telekomunikasi Telesandi Bekasi</p>
+            </div>
+
+            <form id="formDaftar" class="form-daftar">
+                <div class="input-group">
+                    <label for="nama">NAMA LENGKAP</label>
+                    <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+                    <span class="input-icon">✦</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="kelas">KELAS</label>
+                    <select id="kelas" name="kelas" required>
+                        <option value="">-- Pilih Kelas --</option>
+                        <option value="X TKJ 1">X TKJ 1</option>
+                        <option value="X TKJ 2">X TKJ 2</option>
+                        <option value="X RPL 1">X RPL 1</option>
+                        <option value="X RPL 2">X RPL 2</option>
+                        <option value="X MM 1">X RPL 3</option>
+                        <option value="X MM 2">X RPL 4</option>
+                        <option value="XI TKJ 1">XI DKV 1</option>
+                        <option value="XI TKJ 2">XI DKV 2</option>
+                    </select>
+                    <span class="input-icon">✦</span>
+                </div>
+
+                <button type="submit" class="btn-daftar">
+                    <span class="btn-text">DAFTAR SEKARANG</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </form>
+
+            <div class="footer-daftar">
+                <p>✦ Bergabunglah Bersama Kami ✦</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Selamat -->
+    <div id="modalSelamat" class="modal-selamat">
+        <div class="modal-content">
+            <div class="particles"></div>
+            <h2 id="teksSelamat" class="teks-selamat">SELAMAT ANDA TERDAFTAR DI EXSCHOOL PRAMUKA AMBALAN KARTADEWA</h2>
+            <div class="loader-line"></div>
+            <p class="sub-selamat">Mengarahkan ke dashboard...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
